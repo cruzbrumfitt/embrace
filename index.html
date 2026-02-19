@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      height: 100%;
+      min-height: 100vh;
+      padding: 0;
+      background: #ffffff;
+      color: #191724;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    html {
+      height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    /* ── Header ── */
+    .app-header {
+      position: relative;
+      background: #ffffff;
+      padding: 24px 16px 16px;
+      overflow-x: clip;
+    }
+
+    .header-cloud {
+      position: absolute;
+      top: -34px;
+      right: -161px;
+      width: 322px;
+      height: auto;
+      opacity: 0.3;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body[data-active-section="insights"] .header-cloud-purple,
+    body[data-active-section="meditations"] .header-cloud-purple,
+    body[data-active-section="reflections"] .header-cloud-purple {
+      display: none;
+    }
+
+    .header-cloud-blue,
+    .header-cloud-yellow,
+    .header-cloud-green {
+      display: none;
+    }
+
+    body[data-active-section="insights"] .header-cloud-blue {
+      display: block;
+    }
+
+    body[data-active-section="meditations"] .header-cloud-yellow {
+      display: block;
+    }
+
+    body[data-active-section="reflections"] .header-cloud-green {
+      display: block;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 22px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .header-greeting {
+      font-family: "Montserrat", sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: #191724;
+      letter-spacing: -0.01em;
+    }
+
+    .header-menu-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-menu-btn img {
+      width: 28px;
+      height: 28px;
+    }
+
+    /* ── Nav Switcher ── */
+    .nav-switcher {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-switcher a {
+      text-decoration: none;
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 50px;
+      white-space: nowrap;
+      color: #555;
+      background: transparent;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-switcher a.active {
+      background: #1e1b29;
+      color: #ffffff;
+    }
+
+    /* ── Main Content ── */
+    main {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 20px 16px;
+    }
+
+    body[data-active-section="insights"] main {
+      padding-right: 0;
+    }
+
+    /* ── Section containers ── */
+    .section-content {
+      display: none;
+      width: 100%;
+    }
+
+    .section-content.active {
+      display: block;
+    }
+
+    .daily-reflection {
+      position: relative;
+      z-index: 2;
+      background: #E4BEE5;
+      border-radius: 12px;
+      padding: 46px 40px 36px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      text-align: left;
+    }
+
+    .daily-reflection-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 32px;
+      line-height: 1;
+      color: #0f0c14;
+      margin-bottom: 28px;
+      letter-spacing: -0.02em;
+    }
+
+    .daily-reflection-title em {
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .daily-reflection-prompt {
+      max-width: 560px;
+      color: #191724;
+      font-size: 20px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 28px;
+    }
+
+    .daily-reflection-date {
+      color: #514782;
+      font-size: clamp(18px, 2.2vw, 34px);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .insights-card {
+      flex: 0 1 192px;
+      max-width: 192px;
+      min-width: 0;
+      margin-top: 16px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff3e1;
+    }
+
+    .home-cards-row {
+      display: flex;
+      gap: 36px;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-top: 20px;
+      width: 100%;
+      flex-wrap: nowrap;
+    }
+
+    div.insights-card-top {
+      min-height: 66px;
+      padding: 10px 12px 6px;
+      background: #fff3e1;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .insights-card-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: #2b2b2b;
+    }
+
+    .insights-card-image-wrap {
+      background: #dcbdd6;
+      padding: 0;
+    }
+
+    .home-cards-row .insights-card:first-child .insights-card-image-wrap {
+      background: #fff3e1;
+      height: 198px;
+      overflow: hidden;
+    }
+
+    .home-cards-row .insights-card:first-child div.insights-card-top {
+      min-height: 80px;
+      padding: 18px 14px 8px 18px;
+    }
+
+    .home-cards-row .insights-card:first-child .insights-card-title {
+      font-size: 18px;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      font-weight: 500;
+      color: #2b2b2b;
+    }
+
+    .home-cards-row .insights-card:first-child img.insights-card-top {
+      height: 198px;
+      width: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      transform: none;
+    }
+
+    img.insights-card-top {
+      display: block;
+      width: 100%;
+      height: 198px;
+      object-fit: cover;
+      object-position: center bottom;
+    }
+
+    .placeholder-section {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 46px 40px 36px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .placeholder-section h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 28px;
+      color: #0f0c14;
+      margin-bottom: 12px;
+    }
+
+    .placeholder-section p {
+      color: #777;
+      font-size: 16px;
+    }
+
+    .meditations-page {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .meditations-intro {
+      font-family: "Montserrat", sans-serif;
+      font-size: 20px;
+      line-height: 1.16;
+      letter-spacing: -0.015em;
+      color: #1c1f23;
+      max-width: 500px;
+      margin-top: 0;
+    }
+
+    .meditations-feature {
+      position: relative;
+      background: #f2d85f;
+      border-radius: 12px;
+      padding: 18px 16px 14px;
+      overflow: hidden;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .meditations-feature-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 46px;
+      line-height: 0.95;
+      letter-spacing: -0.015em;
+      color: #111111;
+      max-width: 420px;
+    }
+
+    .meditations-feature-title em {
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .meditations-feature-ribbon {
+      position: absolute;
+      right: -82px;
+      top: 14px;
+      transform: rotate(20deg);
+      background: #ceb4de;
+      color: #16161a;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 36px;
+      font-style: italic;
+      white-space: nowrap;
+      padding: 5px 84px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .meditations-feature-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .meditations-play-btn {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      background: #121212;
+      appearance: none;
+      -webkit-appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .meditations-play-btn::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent;
+      border-left: 11px solid #f2d85f;
+      transform: translate(-38%, -50%);
+    }
+
+    .meditations-feature-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .meditations-pill {
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      line-height: 1;
+      color: #404349;
+      background: #f2f2f2;
+      white-space: nowrap;
+    }
+
+    .meditations-popular-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: #101317;
+      margin: 4px 0 0;
+    }
+
+    .meditations-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .meditations-item {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 118px;
+      min-height: 118px;
+      background: #101216;
+      isolation: isolate;
+    }
+
+    .meditations-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      min-height: 118px;
+    }
+
+    .meditations-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(20, 24, 34, 0.62) 0%, rgba(20, 24, 34, 0.26) 58%, rgba(20, 24, 34, 0.08) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .meditations-item-content {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .meditations-item-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      line-height: 1.2;
+      font-weight: 600;
+      color: #ffffff;
+      max-width: 74%;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+
+    .meditations-item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .meditations-item-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meditations-item .meditations-pill {
+      padding: 4px 10px;
+      font-size: 11px;
+      border-radius: 999px;
+      line-height: 1;
+    }
+
+    .meditations-item-play {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 999px;
+      background: #d9b7e7;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 0;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .meditations-item-play::before {
+      content: "";
+      width: 0;
+      height: 0;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-left: 9px solid #ffffff;
+      margin-left: 2px;
+    }
+
+    .meditations-item-play.green {
+      background: #58daa4;
+    }
+
+    .meditations-pill.soft-purple {
+      background: rgba(216, 197, 230, 0.95);
+      color: #5f4b78;
+    }
+
+    .meditations-pill.soft-green {
+      background: rgba(99, 222, 175, 0.95);
+      color: #1b6f51;
+    }
+
+    .reflections-content {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .reflections-intro {
+      font-family: "Montserrat", sans-serif;
+      font-size: 20px;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: #25282c;
+      max-width: 300px;
+      margin: 0;
+    }
+
+    .reflections-card-prompt {
+      font-family: "Montserrat", sans-serif;
+      font-size: 18px;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: #1a1e22;
+      margin: 0;
+      max-width: 520px;
+    }
+
+    .reflections-card-date {
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: #5c558f;
+      margin: 0;
+    }
+
+    .reflections-archive-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: #1a1e22;
+      margin: 0;
+    }
+
+    .reflections-archive {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .reflections-archive-card {
+      border-radius: 12px;
+      padding: 22px 22px 14px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "prompt prompt"
+        "date save";
+      gap: 14px 12px;
+    }
+
+    .reflections-archive-card .reflections-card-prompt {
+      grid-area: prompt;
+      max-width: 100%;
+      font-size: 18px;
+    }
+
+    .reflections-archive-card .reflections-card-date {
+      grid-area: date;
+      align-self: end;
+    }
+
+    .reflections-archive-card.yellow {
+      background: #f2d85f;
+    }
+
+    .reflections-archive-card.blue {
+      background: #a8d6ef;
+    }
+
+    .reflection-save-btn {
+      grid-area: save;
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: none;
+      color: #15181d;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      align-self: end;
+    }
+
+    .reflection-save-btn img {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .insights-page {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      overflow-x: clip;
+    }
+
+    .insights-hero {
+      position: relative;
+      background: transparent;
+      border-radius: 0;
+      padding: 0;
+      overflow: visible;
+      min-height: 0;
+    }
+
+    .insights-hero p {
+      font-family: "Montserrat", sans-serif;
+      font-size: 20px;
+      line-height: 1.16;
+      letter-spacing: -0.015em;
+      color: #1c1f23;
+      max-width: 500px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .insights-row-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-right: 16px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: #101317;
+      letter-spacing: -0.01em;
+      margin-top: 4px;
+    }
+
+    .getting-started-title {
+      font-size: 17px;
+      font-weight: 400;
+    }
+
+    .insights-row-title .arrow {
+      font-size: 27px;
+      line-height: 1;
+      color: #151b22;
+      transform: translateY(-1px);
+    }
+
+    .getting-started-grid {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+      scrollbar-width: none;
+    }
+
+    .getting-started-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .getting-card {
+      flex: 0 0 242px;
+      background: #fff3e1;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .getting-card img {
+      width: 100%;
+      height: 132px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .getting-card-body {
+      padding: 12px 10px 12px;
+    }
+
+    .getting-card-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: #13161a;
+      margin-bottom: 10px;
+      min-height: 34px;
+    }
+
+    .getting-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      border-radius: 999px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      padding: 4px 10px;
+      line-height: 1;
+      background: #fff;
+      color: #343a42;
+    }
+
+    .pill.purple {
+      background: #d8c7eb;
+      color: #5a3c80;
+    }
+
+    .genre-rail {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+      scrollbar-width: none;
+    }
+
+    .genre-rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .genre-card {
+      min-width: 153px;
+      flex: 0 0 153px;
+    }
+
+    .genre-thumb {
+      height: 205px;
+      border-radius: 0;
+      overflow: visible;
+      margin-bottom: 8px;
+      position: relative;
+      background: transparent;
+    }
+
+    .genre-thumb img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .genre-ribbon {
+      position: absolute;
+      left: -14px;
+      bottom: 20px;
+      transform: rotate(-11deg);
+      padding: 4px 16px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 23px;
+      color: #16181b;
+      background: rgba(255, 211, 65, 0.95);
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+      font-style: italic;
+    }
+
+    .genre-card:nth-child(2) .genre-ribbon {
+      background: rgba(124, 217, 188, 0.95);
+    }
+
+    .genre-card:nth-child(3) .genre-ribbon {
+      background: rgba(255, 237, 154, 0.95);
+    }
+
+    .genre-label {
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      color: #161a1f;
+    }
+
+    .settings-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #f5f5f5;
+      z-index: 1002;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+    }
+
+    .settings-overlay.active {
+      transform: translateX(0);
+    }
+
+    body.settings-open {
+      overflow: hidden;
+    }
+
+    .settings-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      background: #ffffff;
+      border-bottom: 1px solid #f1f5f9;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .settings-back-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: #f1f5f9;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #475569;
+      transition: background 0.15s;
+      flex-shrink: 0;
+    }
+
+    .settings-back-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .settings-header h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1e293b;
+      margin: 0;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    .settings-body {
+      padding: 20px;
+      padding-bottom: 24px;
+    }
+
+    .settings-section {
+      margin-bottom: 24px;
+    }
+
+    .settings-section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      padding: 0 4px;
+      margin-bottom: 8px;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    .settings-card {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+      border: 1px solid #f1f5f9;
+    }
+
+    .settings-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #f5f5f5;
+      cursor: pointer;
+      transition: background 0.15s;
+      text-decoration: none;
+      color: inherit;
+      background: none;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      width: 100%;
+      font-family: inherit;
+      font-size: inherit;
+      text-align: left;
+    }
+
+    .settings-item:last-child {
+      border-bottom: none;
+    }
+
+    .settings-item:hover {
+      background: #fafafa;
+    }
+
+    .settings-item:active {
+      background: #f5f5f5;
+    }
+
+    .settings-item:disabled {
+      cursor: not-allowed;
+      opacity: 1;
+      pointer-events: none;
+    }
+
+    .settings-item-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .settings-item-label {
+      font-size: 15px;
+      font-weight: 500;
+      color: #1e293b;
+      line-height: 1.3;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    .settings-item-value {
+      font-size: 14px;
+      color: #94a3b8;
+      font-weight: 500;
+      flex-shrink: 0;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    .settings-version {
+      display: block;
+      text-align: center;
+      width: 100%;
+      margin: 0;
+      padding: 24px 0 28px;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    @media (max-width: 760px) {
+      .app-header {
+        padding: 16px 12px 12px;
+      }
+
+      .header-cloud {
+        top: -36px;
+        right: -150px;
+        width: 299px;
+      }
+
+      .header-greeting {
+        font-size: 18px;
+      }
+
+      .header-icon {
+        width: 50px;
+        height: 50px;
+      }
+
+      .nav-switcher a {
+        font-size: 13px;
+        padding: 6px 12px;
+      }
+
+      .daily-reflection {
+        border-radius: 12px;
+        padding: 30px 22px 24px;
+        min-height: auto;
+      }
+
+      .insights-card {
+        flex: 0 1 172px;
+        max-width: 172px;
+      }
+
+      .insights-card-title {
+        font-size: 18px;
+      }
+
+      div.insights-card-top {
+        min-height: 60px;
+        padding: 8px 10px 6px;
+      }
+
+      img.insights-card-top {
+        height: 178px;
+      }
+
+      .home-cards-row .insights-card:first-child .insights-card-image-wrap {
+        height: 178px;
+      }
+
+      .home-cards-row .insights-card:first-child img.insights-card-top {
+        height: 178px;
+        width: 100%;
+        object-fit: cover;
+        object-position: center bottom;
+        transform: none;
+      }
+
+      .home-cards-row .insights-card:first-child div.insights-card-top {
+        min-height: 74px;
+        padding: 14px 12px 6px 16px;
+      }
+
+      .home-cards-row .insights-card:first-child .insights-card-title {
+        font-size: 18px;
+      }
+
+      .home-cards-row {
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: nowrap;
+        margin-top: 16px;
+      }
+
+      .daily-reflection-title {
+        margin-bottom: 20px;
+      }
+
+      .daily-reflection-prompt {
+        margin-bottom: 20px;
+      }
+
+      .placeholder-section {
+        border-radius: 22px;
+        padding: 30px 22px 24px;
+        min-height: auto;
+      }
+
+      .reflections-intro {
+        font-size: 20px;
+        margin: 0;
+      }
+
+      .reflections-card-prompt {
+        font-size: 17px;
+      }
+
+      .reflections-card-date {
+        font-size: 14px;
+      }
+
+      .reflections-archive-card {
+        padding: 18px 16px 12px;
+      }
+
+      .insights-hero p {
+        font-size: 20px;
+      }
+
+      .insights-row-title {
+        font-size: 19px;
+      }
+
+      .getting-card img {
+        height: 120px;
+      }
+
+      .getting-card {
+        flex-basis: 224px;
+      }
+
+      .genre-card {
+        min-width: 145px;
+        flex-basis: 145px;
+      }
+
+      .genre-thumb {
+        height: 193px;
+      }
+
+      .genre-ribbon {
+        font-size: 21px;
+      }
+
+      .meditations-intro {
+        font-size: 20px;
+      }
+
+      .meditations-feature {
+        min-height: 180px;
+      }
+
+      .meditations-feature-title {
+        font-size: 40px;
+      }
+
+      .meditations-feature-ribbon {
+        font-size: 32px;
+        right: -98px;
+      }
+
+      .meditations-popular-title {
+        font-size: 19px;
+      }
+
+      .settings-header {
+        padding: 14px 12px;
+      }
+
+      .settings-body {
+        padding: 14px 12px 20px;
+      }
+
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <img src="images/purple cloud.svg" alt="" aria-hidden="true" class="header-cloud header-cloud-purple" />
+    <img src="images/blue cloud.svg" alt="" aria-hidden="true" class="header-cloud header-cloud-blue" />
+    <img src="images/yellow cloud.svg" alt="" aria-hidden="true" class="header-cloud header-cloud-yellow" />
+    <img src="images/green cloud.svg" alt="" aria-hidden="true" class="header-cloud header-cloud-green" />
+    <div class="header-top">
+      <div class="header-left">
+        <img src="images/icon.svg" alt="Profile icon" class="header-icon" />
+        <span class="header-greeting" id="header-greeting">Welcome Home</span>
+      </div>
+      <button class="header-menu-btn" id="settingsOpenBtn" type="button" aria-label="Open settings">
+        <img src="images/list.svg" alt="" />
+      </button>
+    </div>
+    <nav class="nav-switcher" aria-label="Section navigation">
+      <a href="index.html#home" class="active" data-section="home">Home</a>
+      <a href="index.html#insights" data-section="insights">Insights</a>
+      <a href="index.html#meditations" data-section="meditations">Meditations</a>
+      <a href="index.html#reflections" data-section="reflections">Reflections</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <section id="home" class="section-content active">
+      <article class="daily-reflection" aria-label="Daily Reflection">
+        <h1 class="daily-reflection-title">Daily <em>Reflection</em></h1>
+        <p class="daily-reflection-prompt">what would change today if you were less critical of your body?</p>
+        <p class="daily-reflection-date" id="daily-reflection-date"></p>
+      </article>
+      <div class="home-cards-row" aria-label="Explore cards">
+        <article class="insights-card" aria-label="Embrace Insights">
+          <div class="insights-card-top">
+            <h2 class="insights-card-title">Embrace<br>Insights</h2>
+          </div>
+          <div class="insights-card-image-wrap">
+            <img class="insights-card-top" src="images/insights.png" alt="Person singing into a microphone with a flower graphic" />
+          </div>
+        </article>
+        <article class="insights-card" aria-label="Explore Meditations">
+          <div class="insights-card-top">
+            <h2 class="insights-card-title">Explore<br>Meditations</h2>
+          </div>
+          <div class="insights-card-image-wrap">
+            <img class="insights-card-top" src="images/meditation.png" alt="Person stretching in front of text that reads meditation" />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="insights" class="section-content">
+      <div class="insights-page">
+        <article class="insights-hero" aria-label="Insights intro">
+          <p>Insights to help you<br> to start living fully.</p>
+        </article>
+
+        <div class="insights-row-title getting-started-title">
+          <span>Getting Started</span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </div>
+
+        <div class="getting-started-grid" aria-label="Getting started cards">
+          <article class="getting-card">
+            <img src="images/body.png" alt="Why do we hate our bodies topic art" />
+            <div class="getting-card-body">
+              <h3 class="getting-card-title">Why Do We Hate Our Bodies?</h3>
+              <div class="getting-card-meta">
+                <span class="pill">7 minutes</span>
+                <span class="pill purple">core promises</span>
+              </div>
+            </div>
+          </article>
+          <article class="getting-card">
+            <img src="images/profits.png" alt="Who profits from body shame topic art" />
+            <div class="getting-card-body">
+              <h3 class="getting-card-title">Who Profits From Body Shame?</h3>
+              <div class="getting-card-meta">
+                <span class="pill">7 minutes</span>
+                <span class="pill purple">core promises</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="insights-row-title">
+          <span>Browse By Genre</span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </div>
+
+        <div class="genre-rail" aria-label="Browse by genre">
+          <article class="genre-card">
+            <div class="genre-thumb">
+              <img src="images/goal.png" alt="Goalsetting genre" />
+            </div>
+            <p class="genre-label">Goalsetting</p>
+          </article>
+          <article class="genre-card">
+            <div class="genre-thumb">
+              <img src="images/beauty.png" alt="Beauty industry genre" />
+            </div>
+            <p class="genre-label">Beauty Industry</p>
+          </article>
+          <article class="genre-card">
+            <div class="genre-thumb">
+              <img src="images/physco.png" alt="Psychology genre" />
+            </div>
+            <p class="genre-label">Psychology</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="meditations" class="section-content">
+      <div class="meditations-page">
+        <p class="meditations-intro">Meditations to help you<br>to start living fully.</p>
+
+        <article class="meditations-feature" aria-label="Featured meditation">
+          <span class="meditations-feature-ribbon" aria-hidden="true">meditation</span>
+          <h2 class="meditations-feature-title">Your are<br><em>not</em> broken</h2>
+          <div class="meditations-feature-footer">
+            <button class="meditations-play-btn" type="button" aria-label="Play featured meditation"></button>
+            <div class="meditations-feature-meta">
+              <span class="meditations-pill">7 minutes</span>
+              <span class="meditations-pill">Shame interruption</span>
+            </div>
+          </div>
+        </article>
+
+        <h3 class="meditations-popular-title">Popular</h3>
+
+        <div class="meditations-list" aria-label="Popular meditations">
+          <article class="meditations-item">
+            <img src="images/boxing.png" alt="When You're Tired of Fighting Your Body artwork" />
+            <div class="meditations-item-content">
+              <p class="meditations-item-title">When You&rsquo;re Tired of Fighting Your Body</p>
+              <div class="meditations-item-bottom">
+                <div class="meditations-item-meta">
+                  <span class="meditations-pill">7 minutes</span>
+                  <span class="meditations-pill soft-purple">core promises</span>
+                </div>
+                <button class="meditations-item-play" type="button" aria-label="Play When You're Tired of Fighting Your Body"></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="meditations-item">
+            <img src="images/clouds.png" alt="Feeling Calm in Your Body Again artwork" />
+            <div class="meditations-item-content">
+              <p class="meditations-item-title">Feeling Calm in Your Body Again</p>
+              <div class="meditations-item-bottom">
+                <div class="meditations-item-meta">
+                  <span class="meditations-pill">7 minutes</span>
+                  <span class="meditations-pill soft-green">core promises</span>
+                </div>
+                <button class="meditations-item-play green" type="button" aria-label="Play Feeling Calm in Your Body Again"></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="meditations-item">
+            <img src="images/boxing.png" alt="When You're Tired of Fighting Your Body artwork" />
+            <div class="meditations-item-content">
+              <p class="meditations-item-title">When You&rsquo;re Tired of Fighting Your Body</p>
+              <div class="meditations-item-bottom">
+                <div class="meditations-item-meta">
+                  <span class="meditations-pill">7 minutes</span>
+                  <span class="meditations-pill soft-purple">core promises</span>
+                </div>
+                <button class="meditations-item-play" type="button" aria-label="Play When You're Tired of Fighting Your Body"></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reflections" class="section-content">
+      <div class="reflections-content">
+        <p class="reflections-intro">Explore our archive<br>for more reflections.</p>
+
+        <article class="daily-reflection" aria-label="Today's reflection">
+          <h2 class="daily-reflection-title">Daily <em>Reflection</em></h2>
+          <p class="daily-reflection-prompt">what would change today if you were less critical of your body?</p>
+          <p class="daily-reflection-date" id="today-reflection-date"></p>
+        </article>
+
+        <h3 class="reflections-archive-title">Archive</h3>
+
+        <div class="reflections-archive" aria-label="Past reflections">
+          <article class="reflections-archive-card yellow">
+            <p class="reflections-card-prompt">what would change today if you were less critical of your body?</p>
+            <p class="reflections-card-date" data-reflection-date="yesterday"></p>
+            <button class="reflection-save-btn" type="button" aria-label="Save this reflection">
+              <img src="images/heart.svg" alt="" aria-hidden="true" />
+            </button>
+          </article>
+
+          <article class="reflections-archive-card blue">
+            <p class="reflections-card-prompt">what would change today if you were less critical of your body?</p>
+            <p class="reflections-card-date" data-reflection-date="yesterday"></p>
+            <button class="reflection-save-btn" type="button" aria-label="Save this reflection">
+              <img src="images/heart.svg" alt="" aria-hidden="true" />
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="settings-overlay" id="settingsOverlay" aria-hidden="true">
+    <div class="settings-header">
+      <button class="settings-back-btn" id="settingsBackBtn" type="button" aria-label="Go back">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6"></path>
+        </svg>
+      </button>
+      <h2>Settings</h2>
+    </div>
+    <div class="settings-body">
+      <div class="settings-section">
+        <div class="settings-section-title">Account / Subscription</div>
+        <div class="settings-card">
+          <button class="settings-item" type="button" disabled aria-disabled="true">
+            <div class="settings-item-content">
+              <div class="settings-item-label">Manage Subscription</div>
+            </div>
+          </button>
+          <button class="settings-item" type="button" disabled aria-disabled="true">
+            <div class="settings-item-content">
+              <div class="settings-item-label">Restore Purchases</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">Support</div>
+        <div class="settings-card">
+          <button class="settings-item" type="button" disabled aria-disabled="true">
+            <div class="settings-item-content">
+              <div class="settings-item-label">Contact Support</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">Legal</div>
+        <div class="settings-card">
+          <button class="settings-item" type="button" disabled aria-disabled="true">
+            <div class="settings-item-content">
+              <div class="settings-item-label">Privacy Policy</div>
+            </div>
+          </button>
+          <button class="settings-item" type="button" disabled aria-disabled="true">
+            <div class="settings-item-content">
+              <div class="settings-item-label">Terms of Use</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">About</div>
+        <div class="settings-card">
+          <button class="settings-item" type="button" disabled aria-disabled="true">
+            <div class="settings-item-content">
+              <div class="settings-item-label">Version</div>
+            </div>
+            <span class="settings-item-value">1.0.0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="settings-version">Plant App v1.0.0</div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var formatter = new Intl.DateTimeFormat("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
+
+      var today = new Date();
+      var yesterday = new Date(today);
+      yesterday.setDate(today.getDate() - 1);
+
+      var dateEl = document.getElementById("daily-reflection-date");
+      if (dateEl) {
+        dateEl.textContent = formatter.format(today);
+      }
+
+      var reflectionsTodayDateEl = document.getElementById("today-reflection-date");
+      if (reflectionsTodayDateEl) {
+        reflectionsTodayDateEl.textContent = formatter.format(today);
+      }
+
+      var archiveDateEls = document.querySelectorAll("[data-reflection-date='yesterday']");
+      archiveDateEls.forEach(function (el) {
+        el.textContent = formatter.format(yesterday);
+      });
+    })();
+
+    /* ── Nav Switcher Logic ── */
+    (function () {
+      "use strict";
+
+      var links = document.querySelectorAll(".nav-switcher a");
+      var sections = document.querySelectorAll(".section-content");
+      var greetingEl = document.getElementById("header-greeting");
+
+      function activate(targetId) {
+        document.body.setAttribute("data-active-section", targetId);
+        sections.forEach(function (s) {
+          s.classList.toggle("active", s.id === targetId);
+        });
+        links.forEach(function (l) {
+          l.classList.toggle("active", l.getAttribute("data-section") === targetId);
+        });
+        if (greetingEl) {
+          var title = targetId.charAt(0).toUpperCase() + targetId.slice(1);
+          greetingEl.textContent = targetId === "home" ? "Welcome Home" : "Welcome To " + title;
+        }
+      }
+
+      links.forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          var target = this.getAttribute("data-section");
+          activate(target);
+          history.pushState(null, "", "index.html#" + target);
+        });
+      });
+
+      // Handle initial hash on page load
+      var hash = window.location.hash.replace("#", "");
+      if (hash && document.getElementById(hash)) {
+        activate(hash);
+      }
+
+      // Handle back/forward navigation
+      window.addEventListener("popstate", function () {
+        var h = window.location.hash.replace("#", "");
+        if (h && document.getElementById(h)) {
+          activate(h);
+        } else {
+          activate("home");
+        }
+      });
+    })();
+
+    (function () {
+      "use strict";
+
+      var settingsOverlay = document.getElementById("settingsOverlay");
+      var settingsOpenBtn = document.getElementById("settingsOpenBtn");
+      var settingsBackBtn = document.getElementById("settingsBackBtn");
+
+      if (!settingsOverlay || !settingsOpenBtn || !settingsBackBtn) {
+        return;
+      }
+
+      function openSettings() {
+        settingsOverlay.classList.add("active");
+        settingsOverlay.setAttribute("aria-hidden", "false");
+        document.body.classList.add("settings-open");
+      }
+
+      function closeSettings() {
+        settingsOverlay.classList.remove("active");
+        settingsOverlay.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("settings-open");
+      }
+
+      settingsOpenBtn.addEventListener("click", function () {
+        openSettings();
+      });
+
+      settingsBackBtn.addEventListener("click", function () {
+        closeSettings();
+      });
+
+      window.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && settingsOverlay.classList.contains("active")) {
+          closeSettings();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
